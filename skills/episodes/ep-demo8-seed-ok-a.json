@@ -1,0 +1,19 @@
+{
+  "episode_id": "ep-demo8-seed-ok-a",
+  "run_id": "demo8-seed-ok-a",
+  "org_id": "default",
+  "project_id": "default",
+  "finished_at": "2026-08-20T10:00:00+00:00",
+  "decision": "improve",
+  "outcome": "success",
+  "verified": true,
+  "cause": null,
+  "goal_class": "create greeting module helper function",
+  "stats": {
+    "test_rounds": 0,
+    "fixes_applied": 0,
+    "llm_calls": 0
+  },
+  "digest": "success:create greeting module helper function",
+  "events_ref": "runs\\demo8-seed-ok-a\\events.jsonl"
+}

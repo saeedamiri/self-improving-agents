@@ -1,0 +1,21 @@
+{
+  "run_id": "20260823-074924-4ca013",
+  "rationale": "The run completed successfully but the human reviewer rejected it because the fix lacked documentation of the problem and how it was resolved. Passing tests alone were not considered a sufficient deliverable. This generalizes into a standard practice: every bugfix in an existing repo should ship with a concise root-cause + fix + verification note.",
+  "skills": [
+    {
+      "action": "create",
+      "existing_name": "",
+      "name": "document-bug-fixes-with-root-cause",
+      "role": "coder",
+      "tags": [
+        "documentation",
+        "bugfix",
+        "testing",
+        "review"
+      ],
+      "content": "# Document Bug Fixes with Root Cause\n\nWhen fixing code so an existing test suite passes, do not stop at green tests.\nReviewers expect a short explanation of WHAT was broken and HOW you fixed it.\n\n## Steps\n1. Reproduce first: run the failing suite (e.g., `python -m unittest -v`) and\n   capture the exact error messages before touching any code.\n2. Diagnose the ROOT CAUSE (wrong return value, missing edge case, bad import,\n   incorrect signature), not just the visible symptom.\n3. Apply the minimal fix to the source file only. Never modify test files\n   unless the task explicitly allows it - treat tests as the specification.\n4. Re-run the full suite and confirm exit code 0.\n5. Write a concise fix note (in the final summary, a `FIX_NOTES.md`, or the\n   commit/PR description) containing exactly three parts:\n   - **Problem:** which tests failed and the underlying cause.\n   - **Fix:** what was changed in the source and why that addresses the cause.\n   - **Verification:** the command executed and its result (passing, exit 0).\n6. Keep each note to a few sentences per issue; link to specific functions/\n   line areas rather than dumping diffs.\n\n## Pitfall\nA completed fix was sent back by the reviewer solely because no documentation\nof the problem and solution existed. Green tests are necessary but not\nsufficient - undocumented fixes read as unexplained changes."
+    }
+  ],
+  "id": "20260823-080717-83f6d0",
+  "status": "approved"
+}

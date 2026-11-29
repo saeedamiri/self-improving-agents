@@ -1,0 +1,19 @@
+{
+  "episode_id": "ep-demo9-seed-fail-b",
+  "run_id": "demo9-seed-fail-b",
+  "org_id": "default",
+  "project_id": "default",
+  "finished_at": "2026-09-02T10:00:00+00:00",
+  "decision": null,
+  "outcome": "failed",
+  "verified": false,
+  "cause": "worker",
+  "goal_class": "create countdown timer banner output",
+  "stats": {
+    "test_rounds": 0,
+    "fixes_applied": 0,
+    "llm_calls": 0
+  },
+  "digest": "failed:create countdown timer banner output",
+  "events_ref": "runs\\demo9-seed-fail-b\\events.jsonl"
+}

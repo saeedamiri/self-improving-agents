@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Runtime artifacts
+runs/
+# Model-tuning registry state written by demo runs / server API
+# (datasets, candidates, active policies); source of truth is code + tests.
+config/models/
+# Autonomy program state + lineage journals written by demo runs / server API.
+config/autonomy/
+# WP-05 runtime provider keys and role overrides, written by the Settings
+# dialog. Holds API keys in plain text - must never be committed.
+config/runtime_settings.json
+*.sqlite3
+*.db
+server.out.log
+server.err.log
+server.pid
+last_run.txt
+pytest_out.txt
+pytest_err.txt
+
+# Node (web/)
+node_modules/
+web/dist/
+
+# Generated tour recordings / screenshots (regenerate: scripts/record_tours.py)
+media/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Runtime artifacts from dev server/test runs
+*.log
+*.pid
+last_run.txt
+pytest_out.txt
+pytest_err.txt

@@ -1,0 +1,34 @@
+# STANDARD - exact behavioral successor of the original hard-coded pipeline.
+name: standard
+version: 1
+approved: true
+quality_loop: {enabled: true, max_fix_iterations: 3}
+verify: true
+research: {enabled: false}
+gates: {approval: true}
+roles:
+  - id: coder
+    base: coder
+    tools: [write_file, read_file, list_files, run_cmd]
+    sandbox: default
+    caps: {max_steps: 15}
+  - id: tester
+    base: tester
+    tools: [write_file, read_file, list_files, run_cmd]
+    sandbox: default
+    caps: {max_steps: 12}
+  - id: debugger
+    base: debugger
+    tools: [read_file, list_files, run_cmd]
+    sandbox: default
+    caps: {max_steps: 12}
+  - id: verifier
+    base: verifier
+    tools: [read_file, list_files, run_cmd]
+    sandbox: default
+    caps: {max_steps: 12}
+  - id: researcher
+    base: researcher
+    tools: [web_search, write_file, read_file, list_files]
+    sandbox: default
+    caps: {max_steps: 8}

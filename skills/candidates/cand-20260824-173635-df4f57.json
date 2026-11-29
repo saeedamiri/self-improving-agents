@@ -1,0 +1,64 @@
+{
+  "id": "cand-20260824-173635-df4f57",
+  "name": "run-script-before-done",
+  "role": "coder",
+  "content": "# Run the script before done\n\nFor any task that produces an executable script: run it with python and inspect the output BEFORE declaring done. Verify the output matches every acceptance criterion verbatim.",
+  "trigger": "tasks like: create countdown script printing liftoff",
+  "anti_trigger": "pure documentation tasks",
+  "source_episodes": [
+    "ep-demo7-seed-fail-a",
+    "ep-demo7-seed-fail-b"
+  ],
+  "status": "review",
+  "created_at": "2026-08-24T17:36:35.801439+00:00",
+  "harmful_patterns": [],
+  "eval": {
+    "suite_sha256": "37c2ee0b2f03051e81aec24f5d786e96593a2b28211a171571d19999f58dedbd",
+    "champion": {
+      "total": 4,
+      "splits": {
+        "held_out": {
+          "cases": 2,
+          "passed": 2,
+          "uncertain": 0,
+          "avg_steps": 5.5
+        },
+        "irrelevant": {
+          "cases": 1,
+          "passed": 1,
+          "uncertain": 0,
+          "avg_steps": 2.0
+        },
+        "regression": {
+          "cases": 1,
+          "passed": 0,
+          "uncertain": 0,
+          "avg_steps": 2.0
+        }
+      }
+    },
+    "challenger": {
+      "total": 4,
+      "splits": {
+        "held_out": {
+          "cases": 2,
+          "passed": 2,
+          "uncertain": 0,
+          "avg_steps": 10.0
+        },
+        "irrelevant": {
+          "cases": 1,
+          "passed": 1,
+          "uncertain": 0,
+          "avg_steps": 3.0
+        },
+        "regression": {
+          "cases": 1,
+          "passed": 1,
+          "uncertain": 0,
+          "avg_steps": 8.0
+        }
+      }
+    }
+  }
+}

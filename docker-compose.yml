@@ -1,0 +1,48 @@
+# Local development infrastructure for SIA.
+# Host port 5434 to avoid clashing with a native PostgreSQL already on 5432.
+# Usage: docker compose up -d db            (dev database only)
+#        docker compose up -d db app       (database + full SIA server on :8081)
+#        docker compose down
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: sia-postgres
+    environment:
+      POSTGRES_USER: sia
+      POSTGRES_PASSWORD: sia
+      POSTGRES_DB: sia
+    ports:
+      - "5434:5432"
+    volumes:
+      - sia_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sia -d sia"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.app
+    container_name: sia-app
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # In-container Postgres address = the compose service name.
+      SIA_DATABASE_URL: postgresql://sia:sia@db:5432/sia
+      SIA_SANDBOX_MODE: local   # no Docker daemon inside the container
+    env_file:
+      - path: .env              # optional provider keys (OPENCODE_API_KEY, ...)
+        required: false
+    ports:
+      # Host 8081 so it coexists with a natively-running dev server on 8080.
+      - "8081:8080"
+    volumes:
+      - ./runs:/app/runs        # artifacts survive container recreation
+      - ./skills:/app/skills    # skills library persists across rebuilds
+
+volumes:
+  sia_pgdata:

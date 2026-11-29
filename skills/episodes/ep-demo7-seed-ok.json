@@ -1,0 +1,16 @@
+{
+  "episode_id": "ep-demo7-seed-ok",
+  "run_id": "demo7-seed-ok",
+  "org_id": "default",
+  "outcome": "success",
+  "verified": true,
+  "cause": null,
+  "goal_class": "write greeting module",
+  "stats": {
+    "test_rounds": 0,
+    "fixes_applied": 0,
+    "llm_calls": 0
+  },
+  "digest": "success:write greeting module",
+  "events_ref": "runs\\demo7-seed-ok\\events.jsonl"
+}

@@ -1,0 +1,19 @@
+{
+  "episode_id": "ep-demo8-seed-ok-c",
+  "run_id": "demo8-seed-ok-c",
+  "org_id": "default",
+  "project_id": "default",
+  "finished_at": "2026-09-05T10:00:00+00:00",
+  "decision": null,
+  "outcome": "success",
+  "verified": true,
+  "cause": null,
+  "goal_class": "create csv summarizer script",
+  "stats": {
+    "test_rounds": 0,
+    "fixes_applied": 0,
+    "llm_calls": 0
+  },
+  "digest": "success:create csv summarizer script",
+  "events_ref": "runs\\demo8-seed-ok-c\\events.jsonl"
+}

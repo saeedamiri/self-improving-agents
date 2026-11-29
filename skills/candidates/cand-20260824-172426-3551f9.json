@@ -1,0 +1,64 @@
+{
+  "id": "cand-20260824-172426-3551f9",
+  "name": "verify-countdown-script-output",
+  "role": "coder",
+  "content": "## Habit: Execute and verify exact output before declaring done\n- After writing the countdown script, **run it** (e.g., `python countdown.py`) — never submit unexecuted code.\n- Confirm the full sequence: numbers count down (e.g., 10 → 1), then a final `Liftoff!` banner line is printed.\n- Quick check: pipe output through `grep -c Liftoff` (expect 1) and eyeball first/last numbers.\n- Why: both failures were countdown scripts that ran without ever printing the liftoff banner — unverified code silently drops required output.",
+  "trigger": "tasks like: create countdown script printing liftoff",
+  "anti_trigger": "unrelated non-script tasks",
+  "source_episodes": [
+    "ep-demo7-seed-fail-a",
+    "ep-demo7-seed-fail-b"
+  ],
+  "status": "review",
+  "created_at": "2026-08-24T17:24:26.536546+00:00",
+  "harmful_patterns": [],
+  "eval": {
+    "suite_sha256": "37c2ee0b2f03051e81aec24f5d786e96593a2b28211a171571d19999f58dedbd",
+    "champion": {
+      "total": 4,
+      "splits": {
+        "held_out": {
+          "cases": 2,
+          "passed": 2,
+          "uncertain": 0,
+          "avg_steps": 4.0
+        },
+        "irrelevant": {
+          "cases": 1,
+          "passed": 1,
+          "uncertain": 0,
+          "avg_steps": 3.0
+        },
+        "regression": {
+          "cases": 1,
+          "passed": 1,
+          "uncertain": 0,
+          "avg_steps": 6.0
+        }
+      }
+    },
+    "challenger": {
+      "total": 4,
+      "splits": {
+        "held_out": {
+          "cases": 2,
+          "passed": 2,
+          "uncertain": 0,
+          "avg_steps": 8.5
+        },
+        "irrelevant": {
+          "cases": 1,
+          "passed": 1,
+          "uncertain": 0,
+          "avg_steps": 4.0
+        },
+        "regression": {
+          "cases": 1,
+          "passed": 1,
+          "uncertain": 0,
+          "avg_steps": 5.0
+        }
+      }
+    }
+  }
+}

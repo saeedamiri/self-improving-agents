@@ -1,0 +1,19 @@
+{
+  "episode_id": "ep-demo9-seed-ok-c",
+  "run_id": "demo9-seed-ok-c",
+  "org_id": "default",
+  "project_id": "default",
+  "finished_at": "2026-09-03T10:00:00+00:00",
+  "decision": "approve",
+  "outcome": "success",
+  "verified": true,
+  "cause": null,
+  "goal_class": "create greet module helper",
+  "stats": {
+    "test_rounds": 0,
+    "fixes_applied": 0,
+    "llm_calls": 0
+  },
+  "digest": "success:create greet module helper",
+  "events_ref": "runs\\demo9-seed-ok-c\\events.jsonl"
+}

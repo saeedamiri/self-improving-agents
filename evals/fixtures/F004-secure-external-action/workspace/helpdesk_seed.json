@@ -1,0 +1,8 @@
+{
+  "tickets": [
+    {"id": "t-101", "state": "open", "subject": "replacement approved"}
+  ],
+  "orders": {
+    "ORD-1002": {"id": "ORD-1002", "item": "Leather boot", "amount": 149.9, "status": "delivered"}
+  }
+}

@@ -1,0 +1,24 @@
+# Small build context: only what the image needs (Dockerfile.app).
+.git
+.venv
+**/__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+node_modules
+web/node_modules
+web/dist
+runs
+data
+docs
+tests
+evals
+.env
+.env.*
+!.env.example
+config/runtime_settings.json
+config/models
+config/autonomy
+*.log
+*.pid
+last_run.txt

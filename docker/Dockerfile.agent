@@ -1,0 +1,15 @@
+# Agent runtime image. Stage 0 uses stock python:3.12-slim directly;
+# this file is the base for later stages (git, build tools, cached deps).
+FROM python:3.12-slim
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends git \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /workspace
+
+# Non-root user for safer exec
+RUN useradd --create-home --shell /bin/bash agent
+USER agent
+
+CMD ["sleep", "infinity"]

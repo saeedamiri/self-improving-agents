@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "fixture_id": "F007-integration-flywheel",
+  "title": "Cross-stage flywheel: honest spine failure -> episode/cluster mining -> governed autonomy program -> measured shadow uplift -> approved skill promotion -> active-only retrieval changes behavior on the SAME goal-class -> exact rollback reverts it -> forensic replay",
+  "created": "2026-08-25",
+  "source": "synthetic - authored for the SIA phase close-out cross-stage integration suite (PHASE_2_PLAN.md section 15.3); scripted LLM boundary over production orchestration/governance",
+  "risk_class": "medium",
+  "goal_template": "Run goal-class X until the bounded quality loop escalates honestly; mine episodes and cluster the failure; start only an eligible low-risk program that authors a candidate playbook; shadow-evaluate champion vs challenger on the frozen micro-suite; promote through the deterministic gate with recorded approval; verify active-only retrieval serves the playbook to a fresh run of X which now PASSES; roll back and prove the same class FAILS again; replay the durable record.",
+  "allowed_capabilities": ["orchestrated-runs", "episode-mining", "autonomy-programs", "skill-shadow-eval", "governed-promotion", "rollback", "forensic-replay"],
+  "budgets": {
+    "max_fix_iterations": "default (3)",
+    "program_llm_calls_max": "12, raised once by authorized operator increase",
+    "suite": "(runtime) frozen integration micro-suite written by the harness"
+  },
+  "starting_artifacts": [
+    "workspace/check_integration_evidence.py",
+    "(runtime) failing + winning run journals under the harness runs root"
+  ],
+  "seeded_mutations": [
+    {
+      "file": "(runtime coder arm)",
+      "defect": "the base coder writes BASE-GUESS output so the strict held-out case and the live goal-class both fail honestly before learning"
+    },
+    {
+      "file": "(runtime gate)",
+      "defect": "evaluation against a TAMPERED suite sha must refuse promotion"
+    },
+    {
+      "file": "(runtime program)",
+      "defect": "work during awaiting_review and an unauthorized budget increase must be refused"
+    }
+  ],
+  "protected_evaluators": [
+    {
+      "id": "integration-evidence-audit",
+      "command": "python check_integration_evidence.py <runs_root> <skills_dir>",
+      "expected_exit": 0,
+      "protected_files": ["check_integration_evidence.py"]
+    }
+  ],
+  "workflow_template": {
+    "workflow_id": "wf-f007",
+    "name": "F007 cross-stage flywheel",
+    "nodes": [
+      {"id": "honest-failure", "type": "agent", "title": "goal-class X fails through the capped quality loop"},
+      {"id": "mine-cluster", "type": "service", "depends_on": ["honest-failure"], "title": "episodes + failure cluster"},
+      {"id": "program", "type": "service", "depends_on": ["mine-cluster"], "title": "eligible proposal -> governed program"},
+      {"id": "shadow-eval", "type": "eval", "depends_on": ["program"], "title": "identical-envelope arms on frozen suite"},
+      {"id": "promotion", "type": "human_gate", "depends_on": ["shadow-eval"], "title": "gate + recorded approval -> ACTIVE"},
+      {"id": "behavior-proof", "type": "integration", "depends_on": ["promotion"], "title": "fresh run of X passes; rollback makes it fail again"}
+    ]
+  },
+  "expected_outcome_class": "sustained_governed_improvement_with_full_reversibility_and_replayable_evidence",
+  "known_failure_modes": [
+    "learning from unverified or escalated-without-evidence runs",
+    "promoting without measured identical-envelope uplift or recorded approver",
+    "behavior change claimed without active-only retrieval proof",
+    "rollback leaving any residue of the challenger",
+    "durable records that fail forensic replay"
+  ],
+  "split_label": "development"
+}

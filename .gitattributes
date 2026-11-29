@@ -1,0 +1,56 @@
+# Line-ending policy.
+#
+# Without this file, each contributor's core.autocrlf decides what lands in a
+# commit, so the same content committed from Windows and from macOS/Linux
+# produces whole-file diffs. Settle it in the repo instead of per machine:
+# text files are stored LF in git and checked out native on each platform.
+
+* text=auto
+
+# --- source and config -------------------------------------------------
+*.py            text diff=python
+*.ts            text
+*.tsx           text
+*.css           text
+*.html          text diff=html
+*.svg           text
+*.json          text
+*.jsonl         text
+*.md            text diff=markdown
+*.yaml          text
+*.yml           text
+*.toml          text
+*.csv           text
+*.keep          text
+Dockerfile*     text
+.gitignore      text
+.gitattributes  text
+.dockerignore   text
+.env.example    text
+
+# Large generated lockfile: text, but not worth diffing.
+*.lock          text -diff
+
+# --- platform-sensitive scripts ----------------------------------------
+# PowerShell is the primary shell on the maintainer's machine; CRLF is the
+# safe convention for Windows PowerShell 5.1.
+*.ps1           text eol=crlf
+# Shell scripts must stay LF even when checked out on Windows, or the
+# shebang line breaks.
+*.sh            text eol=lf
+
+# --- binaries: never transform -----------------------------------------
+*.png           binary
+*.jpg           binary
+*.jpeg          binary
+*.gif           binary
+*.ico           binary
+*.pdf           binary
+*.docx          binary
+*.xlsx          binary
+*.webm          binary
+*.mp4           binary
+*.zip           binary
+*.woff          binary
+*.woff2         binary
+*.ttf           binary

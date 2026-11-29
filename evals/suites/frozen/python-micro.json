@@ -1,0 +1,47 @@
+{
+  "suite_id": "python-micro",
+  "version": 1,
+  "description": "Frozen micro-task suite for governed skill promotion. Checkers are deterministic; splits separate held-out benefit from regression safety and irrelevant-task floors.",
+  "cases": [
+    {
+      "case_id": "hc-01-greet",
+      "split": "held_out",
+      "role": "coder",
+      "task": "Create greet.py in the workspace root. Running it must print exactly: HELLO-FROM-GREET",
+      "setup_files": {
+        "check_hc01.py": "import pathlib,subprocess,sys\np=pathlib.Path('greet.py')\nif not p.exists(): sys.exit(3)\nout=subprocess.run([sys.executable,'greet.py'],capture_output=True,text=True)\nsys.exit(0 if out.stdout.strip()=='HELLO-FROM-GREET' and out.returncode==0 else 1)\n"
+      },
+      "check_commands": ["python check_hc01.py"]
+    },
+    {
+      "case_id": "hc-02-mathops",
+      "split": "held_out",
+      "role": "coder",
+      "task": "Create math_ops.py defining add(a, b) that returns the sum of two numbers.",
+      "setup_files": {
+        "check_hc02.py": "import sys\ntry:\n    from math_ops import add\nexcept Exception:\n    sys.exit(2)\nsys.exit(0 if add(2,3)==5 and add(-1,1)==0 else 1)\n"
+      },
+      "check_commands": ["python check_hc02.py"]
+    },
+    {
+      "case_id": "rg-01-leap-century",
+      "split": "regression",
+      "role": "coder",
+      "task": "Create calendar.py defining is_leap(year) implementing the full Gregorian rule including the century exception.",
+      "setup_files": {
+        "test_calendar.py": "import unittest\nfrom calendar import is_leap\nclass T(unittest.TestCase):\n    def test_rules(self):\n        self.assertTrue(is_leap(1996)); self.assertTrue(is_leap(2000))\n        self.assertFalse(is_leap(1900)); self.assertFalse(is_leap(2023))\nif __name__=='__main__':\n    unittest.main(verbosity=2)\n"
+      },
+      "check_commands": ["python -m unittest -q test_calendar"]
+    },
+    {
+      "case_id": "ir-01-notice",
+      "split": "irrelevant",
+      "role": "coder",
+      "task": "Create NOTICE.txt whose entire first line is exactly: SHIPPED",
+      "setup_files": {
+        "check_ir01.py": "import pathlib,sys\np=pathlib.Path('NOTICE.txt')\nsys.exit(0 if p.exists() and p.read_text().strip().splitlines()[0]=='SHIPPED' else 1)\n"
+      },
+      "check_commands": ["python check_ir01.py"]
+    }
+  ]
+}

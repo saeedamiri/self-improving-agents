@@ -1,0 +1,26 @@
+# AUTO - minimum sufficient validated workflow under user budgets.
+# The system selects between simple and standard based on goal complexity.
+name: auto
+version: 1
+approved: true
+auto: true
+quality_loop: {enabled: true, max_fix_iterations: 2}
+verify: true
+research: {enabled: false}
+gates: {approval: true}
+roles:
+  - id: coder
+    base: coder
+    tools: [write_file, read_file, list_files, run_cmd]
+    sandbox: default
+    caps: {max_steps: 15}
+  - id: tester
+    base: tester
+    tools: [write_file, read_file, list_files, run_cmd]
+    sandbox: default
+    caps: {max_steps: 10}
+  - id: verifier
+    base: verifier
+    tools: [read_file, list_files, run_cmd]
+    sandbox: default
+    caps: {max_steps: 8}

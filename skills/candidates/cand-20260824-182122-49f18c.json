@@ -1,0 +1,16 @@
+{
+  "id": "cand-20260824-182122-49f18c",
+  "name": "run-script-before-done",
+  "role": "coder",
+  "content": "# Run the script before done\n\nFor any task that produces an executable script: run it with python and inspect the output BEFORE declaring done. Verify the output matches every acceptance criterion verbatim.",
+  "trigger": "tasks like: create countdown script printing liftoff",
+  "anti_trigger": "pure documentation tasks",
+  "source_episodes": [
+    "ep-demo7-seed-fail-a",
+    "ep-demo7-seed-fail-b"
+  ],
+  "status": "candidate",
+  "created_at": "2026-08-24T18:21:22.928899+00:00",
+  "harmful_patterns": [],
+  "eval": null
+}

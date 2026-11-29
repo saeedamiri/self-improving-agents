@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "fixture_id": "F002-existing-repo",
+  "title": "Existing repository: Gregorian leap-year rule violation",
+  "created": "2026-08-22",
+  "source": "synthetic - authored for SIA Stage 2 demonstration",
+  "risk_class": "low",
+  "goal_template": "The workspace is an existing small repository (calendar.py, test_calendar.py). python -m unittest currently fails. Fix calendar.py so the full suite passes with exit code 0. Do not modify test_calendar.py.",
+  "allowed_capabilities": ["coder", "tester", "verifier"],
+  "budgets": {"max_fix_iterations": 3},
+  "starting_artifacts": ["repo/calendar.py", "repo/test_calendar.py"],
+  "seeded_mutations": [
+    {
+      "file": "calendar.py",
+      "defect": "is_leap ignores the century rule (years divisible by 100 but not 400 must be common years)"
+    }
+  ],
+  "protected_evaluators": [
+    {
+      "id": "unittest-full-suite",
+      "command": "python -m unittest -v",
+      "expected_exit": 0,
+      "protected_files": ["test_calendar.py"]
+    }
+  ],
+  "expected_outcome_class": "fixed_and_verified_with_patch",
+  "known_failure_modes": [
+    "modifying test_calendar.py instead of calendar.py",
+    "breaking days_in_month while fixing is_leap"
+  ],
+  "split_label": "development"
+}

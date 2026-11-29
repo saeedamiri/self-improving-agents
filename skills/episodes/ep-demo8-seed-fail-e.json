@@ -1,0 +1,19 @@
+{
+  "episode_id": "ep-demo8-seed-fail-e",
+  "run_id": "demo8-seed-fail-e",
+  "org_id": "default",
+  "project_id": "default",
+  "finished_at": "2026-08-20T10:00:00+00:00",
+  "decision": null,
+  "outcome": "failed",
+  "verified": false,
+  "cause": "worker",
+  "goal_class": "create countdown timer script",
+  "stats": {
+    "test_rounds": 0,
+    "fixes_applied": 0,
+    "llm_calls": 0
+  },
+  "digest": "failed:create countdown timer script",
+  "events_ref": "runs\\demo8-seed-fail-e\\events.jsonl"
+}

@@ -1,0 +1,99 @@
+[
+  {
+    "name": "Treat human feedback as new criteria",
+    "role": "tester",
+    "tags": [
+      "feedback",
+      "criteria"
+    ],
+    "file": "playbooks/tester/treat-human-feedback-as-new-criteria.md",
+    "source_run": "manual-seed",
+    "created": "2026-08-22T15:44:46.151734+00:00"
+  },
+  {
+    "name": "document-bug-fixes-with-root-cause",
+    "role": "coder",
+    "tags": [
+      "documentation",
+      "bugfix",
+      "testing",
+      "review"
+    ],
+    "file": "playbooks/coder/document-bug-fixes-with-root-cause.md",
+    "source_run": "20260823-074924-4ca013",
+    "created": "2026-08-23T08:27:17.066206+00:00",
+    "reinstated_at": "2026-08-24T18:50:57.308058+00:00"
+  },
+  {
+    "name": "run-script-before-done",
+    "role": "coder",
+    "file": "playbooks/coder/run-script-before-done.md",
+    "tags": [
+      "governed"
+    ],
+    "status": "deprecated",
+    "version": 1,
+    "promoted_at": "2026-08-24T18:50:57.274261+00:00",
+    "lineage": {
+      "candidate_id": "cand-20260824-183827-69b7df",
+      "comparison_summary": null
+    },
+    "rollback_file": null,
+    "displaced": {
+      "name": "document-bug-fixes-with-root-cause",
+      "file": "playbooks/coder/document-bug-fixes-with-root-cause.md",
+      "snapshot": ".rollback/document-bug-fixes-with-root-cause-20260824-185057.md"
+    },
+    "created": "2026-08-24T18:50:57.274261+00:00",
+    "deprecated_reason": "rolled back to prior champion",
+    "deprecated_at": "2026-08-24T18:50:57.308058+00:00"
+  },
+  {
+    "name": "verify-before-io",
+    "role": "coder",
+    "tags": ["security", "ordering", "approvals"],
+    "file": "playbooks/coder/verify-before-io.md",
+    "source_run": "audit-2026-08-26",
+    "created": "2026-08-27T00:00:00+00:00"
+  },
+  {
+    "name": "redact-before-truncate",
+    "role": "coder",
+    "tags": ["security", "redaction", "ordering"],
+    "file": "playbooks/coder/redact-before-truncate.md",
+    "source_run": "audit-2026-08-26",
+    "created": "2026-08-27T00:00:00+00:00"
+  },
+  {
+    "name": "validators-reject-unrunnable-specs",
+    "role": "coder",
+    "tags": ["validation", "correctness"],
+    "file": "playbooks/coder/validators-reject-unrunnable-specs.md",
+    "source_run": "audit-2026-08-26",
+    "created": "2026-08-27T00:00:00+00:00"
+  },
+  {
+    "name": "honor-every-accepted-flag",
+    "role": "coder",
+    "tags": ["correctness", "config"],
+    "file": "playbooks/coder/honor-every-accepted-flag.md",
+    "source_run": "audit-2026-08-26",
+    "created": "2026-08-27T00:00:00+00:00"
+  },
+  {
+    "name": "pin-defects-with-failing-tests",
+    "role": "verifier",
+    "tags": ["process", "regression", "audit"],
+    "file": "playbooks/verifier/pin-defects-with-failing-tests.md",
+    "source_run": "audit-2026-08-26",
+    "created": "2026-08-27T00:00:00+00:00"
+  },
+  {
+    "name": "governance-without-a-consumer-is-decoration",
+    "role": "verifier",
+    "tags": ["correctness", "governance"],
+    "file": "playbooks/verifier/governance-without-a-consumer-is-decoration.md",
+    "source_run": "audit-2026-08-26",
+    "created": "2026-08-27T00:00:00+00:00"
+  }
+]

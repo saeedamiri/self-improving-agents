@@ -1,0 +1,19 @@
+{
+  "episode_id": "ep-demo9-seed-fail-a",
+  "run_id": "demo9-seed-fail-a",
+  "org_id": "default",
+  "project_id": "default",
+  "finished_at": "2026-09-01T10:00:00+00:00",
+  "decision": null,
+  "outcome": "failed",
+  "verified": false,
+  "cause": "worker",
+  "goal_class": "create countdown timer script printing liftoff",
+  "stats": {
+    "test_rounds": 0,
+    "fixes_applied": 0,
+    "llm_calls": 0
+  },
+  "digest": "failed:create countdown timer script printing liftoff",
+  "events_ref": "runs\\demo9-seed-fail-a\\events.jsonl"
+}

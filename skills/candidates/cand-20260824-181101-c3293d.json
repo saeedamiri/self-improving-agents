@@ -1,0 +1,64 @@
+{
+  "id": "cand-20260824-181101-c3293d",
+  "name": "countdown-liftoff-verify-run",
+  "role": "coder",
+  "content": "- **Run before you report**: execute `python countdown.py` yourself; never mark done on untested code.\n- **Loop shape**: `for i in range(10, 0, -1): print(i)` then `print(\"Liftoff!\")` *after* the loop, not inside.\n- **Verify exact output**: descending 10→1, one line each, then exactly one \"Liftoff!\" line.\n- **Banner check**: if a banner is required, add separator lines (e.g., `print(\"=\"*20)`) around the message and confirm visually in captured output.\n- **Why**: both failures were worker-side unverified scripts; a single local run catches off-by-one and misplaced-print bugs instantly.",
+  "trigger": "tasks like: create countdown script printing liftoff",
+  "anti_trigger": "unrelated non-script tasks",
+  "source_episodes": [
+    "ep-demo7-seed-fail-a",
+    "ep-demo7-seed-fail-b"
+  ],
+  "status": "review",
+  "created_at": "2026-08-24T18:11:01.752067+00:00",
+  "harmful_patterns": [],
+  "eval": {
+    "suite_sha256": "37c2ee0b2f03051e81aec24f5d786e96593a2b28211a171571d19999f58dedbd",
+    "champion": {
+      "total": 4,
+      "splits": {
+        "held_out": {
+          "cases": 2,
+          "passed": 2,
+          "uncertain": 0,
+          "avg_steps": 3.5
+        },
+        "irrelevant": {
+          "cases": 1,
+          "passed": 1,
+          "uncertain": 0,
+          "avg_steps": 3.0
+        },
+        "regression": {
+          "cases": 1,
+          "passed": 1,
+          "uncertain": 0,
+          "avg_steps": 5.0
+        }
+      }
+    },
+    "challenger": {
+      "total": 4,
+      "splits": {
+        "held_out": {
+          "cases": 2,
+          "passed": 2,
+          "uncertain": 0,
+          "avg_steps": 8.0
+        },
+        "irrelevant": {
+          "cases": 1,
+          "passed": 1,
+          "uncertain": 0,
+          "avg_steps": 4.0
+        },
+        "regression": {
+          "cases": 1,
+          "passed": 1,
+          "uncertain": 0,
+          "avg_steps": 6.0
+        }
+      }
+    }
+  }
+}

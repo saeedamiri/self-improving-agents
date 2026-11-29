@@ -1,0 +1,103 @@
+# SIA main settings. ${VAR} references are resolved from the environment / .env at load time.
+
+providers:
+  openai:
+    base_url: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY
+  ollama:
+    base_url: http://localhost:11434/v1
+    # Ollama needs no key; leave api_key_env unset
+  zen:
+    base_url: https://opencode.ai/zen/v1
+    api_key_env: OPENCODE_API_KEY
+  # Claude through the local Claude Code CLI, billed to a Claude subscription.
+  # Not OpenAI-compatible, so it has a kind instead of a base_url. No key here,
+  # ever: a run that uses it is given a Claude auth token (`claude setup-token`)
+  # when it starts, holds it only while it runs, and stores it nowhere. Without
+  # one, the CLI's own `claude auth login` is used. See sia/llm/claude_cli.py.
+  claude:
+    kind: claude_cli
+
+# Per-agent model assignment.
+#
+# WP-19: the default is LOCAL OLLAMA - free, no account, no key, nothing to
+# leak. Runs are slower than a hosted model but cost nothing and work offline.
+# Change these here, or at runtime from the dashboard's Settings dialog
+# (/api/settings/roles), which takes effect on the NEXT call with no restart.
+#
+# The previous default pointed at Zen's `x-preview-f-free` with a fallback to
+# `hy3-free`. Neither model exists any more - Zen retired them - so that config
+# failed on its first call. Verify a model still exists before pinning it here:
+#   .venv/Scripts/python.exe -m sia.llm.probe
+#
+# If you switch to OpenCode Zen, note that it offers 63 models and only these
+# seven are free (checked 2026-08-30 - re-check, the list moves):
+#   deepseek-v4-flash-free          nemotron-3-ultra-free
+#   muse-spark-1.2-contributor-free nemotron-3.5-lightning-free
+#   mimo-v2.5-free                  laguna-s-2.1-free
+#   ling-3.0-flash-fin-free
+# Everything else on Zen is billed, including every claude-*, gpt-* and
+# gemini-* entry. The models endpoint returns no pricing field, so the `-free`
+# suffix is the only signal available.
+#
+# route = ordered fallbacks within the same provider when the primary flakes.
+roles:
+  default: { provider: ollama, model: "qwen2.5-coder:7b" }
+  planner: { provider: ollama, model: "qwen2.5-coder:7b" }
+  coder: { provider: ollama, model: "qwen2.5-coder:7b" }
+  tester: { provider: ollama, model: "qwen2.5-coder:7b" }
+  debugger: { provider: ollama, model: "qwen2.5-coder:7b" }
+  verifier: { provider: ollama, model: "qwen2.5-coder:7b" }
+  researcher: { provider: ollama, model: "qwen2.5-coder:7b" }
+
+# NOTE: there is deliberately no automatic provider switching here. A previous
+# `fast_roles` block moved Planner and Verifier onto a paid model whenever an
+# OPENAI_API_KEY happened to be present. Removed in WP-19 - a paid model is now
+# only ever used because someone chose it. config.py refuses a leftover block
+# rather than ignoring it.
+
+# WP-20: which directories may be ingested as a repository (repo_path).
+#
+# Deny by default. Before this existed, repo_path was validated only as
+# "is it a directory" - so anyone holding the access token could have the
+# server copy any readable directory into a run workspace and then read it
+# back through /api/runs/{id}/files and /file. The traversal guard on /file
+# is correct but was never the relevant control: ingestion brings the files
+# inside the workspace first.
+#
+# Ships with the parent of this repository, so working on projects that sit
+# next to this one needs no configuration. Anything else is a deliberate
+# opt-in. An empty list refuses everything.
+#
+# Symlinks are resolved on both sides before comparing, so a link planted
+# inside an allowed root cannot escape it.
+ingest:
+  allowed_roots:
+    - ".."
+
+sandbox:
+  mode: docker            # docker | local (fallback when Docker Desktop is down)
+  image: python:3.12-slim
+  timeout_seconds: 120
+
+limits:
+  max_fix_iterations: 3   # tester->debugger->coder loop cap before escalating to human/planner
+  llm_max_retries: 2
+  max_improvement_rounds: 2  # human "request changes" rounds before the gate hard-stops
+
+deploy:
+  # Runs ONLY after a human approves a run.
+  # off      - do nothing
+  # dry_run  - report what would be packaged (no side effects)
+  # local_copy - package workspace into runs/<id>/artifact.zip and copy to target_dir
+  mode: dry_run
+  target_dir: null
+
+run_root: runs
+# Self-improvement (Stage 4): experience -> skill proposals (human-approved).
+skills_dir: skills
+learning_enabled: true
+# PostgreSQL: YAML override > SIA_DATABASE_URL env var > docker-compose default (host port 5434,
+# chosen to avoid the native postgresql-x64-18 Windows service on 5432).
+# Start the local dev DB with: docker compose up -d db
+db_dsn: null

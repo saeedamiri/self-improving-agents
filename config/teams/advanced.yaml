@@ -1,0 +1,29 @@
+# ADVANCED - standard team plus a research lane and deeper budgets.
+name: advanced
+version: 1
+approved: true
+quality_loop: {enabled: true, max_fix_iterations: 3}
+verify: true
+research: {enabled: true}
+gates: {approval: true}
+roles:
+  - id: coder
+    base: coder
+    tools: [write_file, read_file, list_files, run_cmd]
+    sandbox: default
+    caps: {max_steps: 18}
+  - id: tester
+    base: tester
+    tools: [write_file, read_file, list_files, run_cmd]
+    sandbox: default
+    caps: {max_steps: 15}
+  - id: verifier
+    base: verifier
+    tools: [read_file, list_files, run_cmd]
+    sandbox: default
+    caps: {max_steps: 15}
+  - id: researcher
+    base: researcher
+    tools: [web_search, write_file, read_file, list_files]
+    sandbox: default
+    caps: {max_steps: 8}

@@ -1,0 +1,13 @@
+connectors:
+- name: helpdesk
+  mode: staged
+  base_url: http://127.0.0.1:8765
+  staging_base_url: http://127.0.0.1:8765
+  network_scope:
+    allowed_hosts: []
+    allowed_methods:
+    - GET
+    max_calls_per_minute: 30
+    data_classes_allowed:
+    - public
+    - operational

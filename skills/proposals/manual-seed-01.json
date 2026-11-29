@@ -1,0 +1,18 @@
+{
+  "run_id": "manual-seed",
+  "rationale": "Manual seed: capture the criteria-conflict lesson from the improve-round failure",
+  "status": "approved",
+  "skills": [
+    {
+      "action": "create",
+      "existing_name": "",
+      "name": "Treat human feedback as new criteria",
+      "role": "tester",
+      "tags": [
+        "feedback",
+        "criteria"
+      ],
+      "content": "# Human feedback overrides stale criteria\n\nWhen a change request arrives mid-run:\n1. Re-read the human feedback before testing.\n2. Treat it as ADDITIONAL acceptance criteria.\n3. If it conflicts with an original criterion, the human request wins."
+    }
+  ]
+}

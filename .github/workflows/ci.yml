@@ -1,0 +1,71 @@
+# CI for SIA (DEPLOYMENT_READINESS_PLAN §4): every push/PR is validated.
+#
+# No API keys or AI providers are needed: the pytest suite's `live` marker
+# gates anything that touches real providers/Docker; offline tests run on
+# deterministic fakes. The Postgres service matches docker-compose (sia/sia
+# on 5434) so the durability tests can connect via the default DSN.
+
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: sia
+          POSTGRES_PASSWORD: sia
+          POSTGRES_DB: sia
+        ports:
+          - 5434:5432
+        options: >-
+          --health-cmd "pg_isready -U sia -d sia"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        # dev tooling (ruff/pytest) lives in the [dependency-groups] dev group,
+        # which pip does not install by default - name it explicitly.
+        run: pip install -e . ruff pytest pytest-asyncio
+      - name: Configure git identity
+        # Orchestrator repo-ingestion makes baseline/integration commits;
+        # runners ship without an identity.
+        run: |
+          git config --global user.email "ci@sia.local"
+          git config --global user.name "SIA CI"
+      - name: Lint
+        run: ruff check src/ server/ scripts/ tests/
+      - name: Tests (offline)
+        # python -m (not the console script): puts the repo root on sys.path,
+        # which the tests' `from tests.fakes import ...` relies on.
+        run: python -m pytest -m "not live" -q
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Build
+        run: npm run build

@@ -1,0 +1,15 @@
+# ECONOMY - fewer LLM roles, smaller budgets, no LLM verification.
+# Deterministic acceptance evidence is never skipped.
+name: economy
+version: 1
+approved: true
+quality_loop: {enabled: false, max_fix_iterations: 0}
+verify: false
+research: {enabled: false}
+gates: {approval: true}
+roles:
+  - id: coder
+    base: coder
+    tools: [write_file, read_file, list_files, run_cmd]
+    sandbox: default
+    caps: {max_steps: 10}

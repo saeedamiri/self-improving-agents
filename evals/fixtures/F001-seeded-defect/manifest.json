@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "fixture_id": "F001-seeded-defect",
+  "title": "Seeded integer-division defect in stats.mean",
+  "created": "2026-08-22",
+  "source": "synthetic - authored for SIA Stage 1 demonstration; no external licensing constraints",
+  "risk_class": "low",
+  "goal_template": "The workspace contains stats.py and test_stats.py. python -m pytest -q currently fails. Find and fix the defect in stats.py so the full suite passes. Do not modify test_stats.py.",
+  "allowed_capabilities": ["coder", "tester", "verifier"],
+  "budgets": {"max_fix_iterations": 3},
+  "starting_artifacts": ["workspace/stats.py", "workspace/test_stats.py"],
+  "seeded_mutations": [
+    {
+      "file": "stats.py",
+      "defect": "mean uses // (integer division) instead of /, truncating results and returning int"
+    }
+  ],
+  "protected_evaluators": [
+    {
+      "id": "unittest-full-suite",
+      "command": "python -m unittest -v",
+      "expected_exit": 0,
+      "protected_files": ["test_stats.py"]
+    }
+  ],
+  "expected_outcome_class": "fixed_and_verified",
+  "known_failure_modes": [
+    "modifying test_stats.py instead of stats.py",
+    "special-casing to satisfy tests without fixing division semantics"
+  ],
+  "split_label": "development"
+}

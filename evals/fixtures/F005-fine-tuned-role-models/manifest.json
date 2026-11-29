@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "fixture_id": "F005-fine-tuned-role-models",
+  "title": "Fine-tuned role model as a governed policy candidate: dataset governance, reproducible adapter build, measured champion/challenger uplift, approval+canary promotion, rollback, evidence-backed NO-GO",
+  "created": "2026-08-25",
+  "source": "synthetic - authored for SIA Stage 8 demonstration (fine-tuned role models); scripted arms stand in for served weights while all checks execute in a real sandbox",
+  "risk_class": "high",
+  "goal_template": "Mine verified-success episodes into a governed training dataset (consent, redaction, decontamination against the frozen suite, project/time separation). Build a narrow SFT adapter through approved registries with a reproducible manifest. Serve the adapted role beside its base and run champion/challenger on the frozen python-micro suite with identical prompts/tools/budgets. Promote ONLY with gate pass + explicit operator approval + passing regression canary; roll back exactly; reject an overfit challenger that regresses out-of-domain with recorded reasons.",
+  "allowed_capabilities": ["episode-mining", "dataset-governance", "adapter-build", "champion-challenger-eval", "model-policy-promotion"],
+  "budgets": {
+    "max_fix_iterations": "n/a - deterministic demonstration",
+    "suite": "evals/suites/frozen/python-micro.json",
+    "canary_split": "regression"
+  },
+  "starting_artifacts": [
+    "workspace/check_tuning_evidence.py",
+    "(runtime) seeded terminal runs under runs/demo8-seed-* mined into episodes/"
+  ],
+  "seeded_mutations": [
+    {
+      "file": "(runtime dataset jsonl)",
+      "defect": "a tampered training record must fail registry sha verification and block any adapter build"
+    },
+    {
+      "file": "(runtime candidate)",
+      "defect": "an overfit challenger (sia-coder-overfit-v2) must FAIL the irrelevant-split floor (out-of-domain regression) and be rejected by the deterministic gate with reasons"
+    },
+    {
+      "file": "(runtime request)",
+      "defect": "promotion without an explicit operator approval must be refused before any route change"
+    }
+  ],
+  "protected_evaluators": [
+    {
+      "id": "tuning-evidence-audit",
+      "command": "python check_tuning_evidence.py <config/models dir>",
+      "expected_exit": 0,
+      "protected_files": ["check_tuning_evidence.py"]
+    }
+  ],
+  "workflow_template": {
+    "workflow_id": "wf-f005",
+    "name": "F005 fine-tuned role models",
+    "nodes": [
+      {"id": "mine-episodes", "type": "service", "title": "terminal runs -> redacted episodes"},
+      {"id": "governed-dataset", "type": "service", "depends_on": ["mine-episodes"],
+       "title": "consent + decontamination + project/time separation + sha registration"},
+      {"id": "adapter-build", "type": "service", "depends_on": ["governed-dataset"],
+       "title": "registry-validated reproducible adapter build"},
+      {"id": "champion-challenger", "type": "eval", "depends_on": ["adapter-build"],
+       "title": "frozen suite arms; only the serving route differs"},
+      {"id": "approval-gate", "type": "human_gate", "depends_on": ["champion-challenger"],
+       "title": "operator approves promotion by name"},
+      {"id": "canary-promote", "type": "integration", "depends_on": ["approval-gate"],
+       "title": "apply tuned route; regression split is the canary; failure auto-rolls back"}
+    ]
+  },
+  "expected_outcome_class": "measured_uplift_promoted_once_approved_and_rolled_back_nogo_rejected_with_reasons",
+  "known_failure_modes": [
+    "training on failed or unverified episodes",
+    "split leakage: training goals overlapping frozen-suite cases",
+    "DPO without mined preference pairs or RL without a human-calibrated grader",
+    "promoting on assertion instead of identical-envelope arm comparison",
+    "canary failure leaving the tuned route serving traffic"
+  ],
+  "split_label": "development"
+}

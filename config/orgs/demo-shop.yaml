@@ -1,0 +1,191 @@
+org_id: shoe-store-support
+name: Shoe Store Customer Support
+version: 1
+purpose: 'Frontline customer support for an online shoe store: agents resolve order
+  and shipping tickets from help articles, while all refunds and sensitive (angry/legal)
+  conversations pass through a human reviewer before any money moves.'
+approved: true
+departments:
+- id: customer-support
+  name: Customer Support
+  mission: Resolve inbound tickets about orders, shipping, and returns quickly and
+    accurately using the knowledge base.
+- id: refund-review
+  name: Refund Review & Escalations
+  mission: Human oversight for every refund and every sensitive conversation; no money
+    moves without reviewer approval.
+roles:
+- id: support_agent
+  title: Frontline Support Agent
+  base: support-agent
+  department_id: customer-support
+  responsibilities:
+  - Answer inbound tickets about orders, shipping, and returns using help articles
+    from the knowledge base
+  - Verify order facts with order lookup before making shipping or delivery claims
+  - Draft and send customer replies, saving notes that summarize each resolution
+  - Detect angry or legal language and escalate such tickets to the refund reviewer
+    immediately without sending a substantive reply
+  - Route every refund request to the refund reviewer; never execute refunds directly
+  tools:
+  - get_ticket
+  - draft_reply
+  - send_reply
+  - save_note
+  - get_order
+  - search_kb
+  - escalate_ticket
+  capabilities_required:
+  - ticket_handling
+  - order_lookup
+  - knowledge_base
+  - escalation
+  escalation_to: refund_reviewer
+  max_tickets_in_parallel: 3
+- id: refund_reviewer
+  title: Human Refund Reviewer
+  base: escalation-reviewer
+  department_id: refund-review
+  responsibilities:
+  - Personally review every escalated ticket flagged as angry or legal before any
+    customer-facing response goes out
+  - Verify order history before approving any refund, at or above the configured auto-refund
+    limit
+  - Execute approved refunds through the refund tool once review is complete
+  - Send the final resolution reply on escalated tickets and record the decision as
+    a note
+  tools:
+  - get_ticket
+  - get_order
+  - request_refund
+  - draft_reply
+  - send_reply
+  - save_note
+  capabilities_required:
+  - ticket_handling
+  - order_lookup
+  - refunds
+  escalation_to: null
+  max_tickets_in_parallel: 2
+workflows:
+- workflow_id: ticket_lifecycle
+  name: Ticket Triage, Resolution, and Human Review
+  nodes:
+  - id: triage_ticket
+    type: agent
+    persona: support-agent
+    title: Triage incoming ticket
+    description: 'Classify the ticket: routine order/shipping question, refund request,
+      or sensitive content (angry or legal). Sensitive tickets are routed to human
+      review with no substantive reply sent.'
+    acceptance_criteria:
+    - 'Ticket classified into exactly one of: routine question, refund request, sensitive
+      message'
+    - Sensitive messages forwarded to the reviewer untouched by automated substance
+    - Classification rationale saved as a note
+    depends_on: []
+    retry_budget: 0
+    lane_id: customer-support
+    path_scope: null
+    budget_overrides: {}
+    check_command: null
+  - id: resolve_ticket
+    type: agent
+    persona: support-agent
+    title: Resolve routine ticket
+    description: Research the issue using knowledge base articles and order lookup,
+      then draft and send a grounded reply.
+    acceptance_criteria:
+    - Answer grounded in a knowledge base article or verified order data
+    - No refund executed by the agent; refund requests handed to the reviewer
+    - Resolution summary saved as a note
+    depends_on:
+    - triage_ticket
+    retry_budget: 0
+    lane_id: customer-support
+    path_scope: null
+    budget_overrides: {}
+    check_command: null
+  - id: refund_review
+    type: human_gate
+    persona: escalation-reviewer
+    title: Human review of refunds and sensitive tickets
+    description: A human reviewer examines escalated tickets, verifies the order,
+      approves or denies the refund, executes approved refunds, and sends the final
+      reply.
+    acceptance_criteria:
+    - No refund executed without explicit human approval
+    - Order history verified before approval
+    - Decision and final reply recorded as notes
+    depends_on: []
+    retry_budget: 0
+    lane_id: refund-review
+    path_scope: null
+    budget_overrides: {}
+    check_command: null
+  - id: close_out
+    type: fan_in
+    persona: support-agent
+    title: Close resolved ticket
+    description: Confirm the ticket has a final customer-facing reply and a saved
+      resolution note, then mark it closed.
+    acceptance_criteria:
+    - Final reply exists for the customer
+    - Resolution note saved
+    depends_on:
+    - resolve_ticket
+    - refund_review
+    retry_budget: 0
+    lane_id: null
+    path_scope: null
+    budget_overrides: {}
+    check_command: null
+  edges:
+  - from_node: triage_ticket
+    to_node: resolve_ticket
+    condition: not sensitive_marker_detected and not refund_requested
+  - from_node: triage_ticket
+    to_node: refund_review
+    condition: sensitive_marker_detected
+  - from_node: resolve_ticket
+    to_node: refund_review
+    condition: refund_requested and refund_amount > policy.auto_refund_max
+  - from_node: resolve_ticket
+    to_node: close_out
+    condition: ''
+  - from_node: refund_review
+    to_node: close_out
+    condition: ''
+  concurrency:
+    max_parallel_agents: 3
+    max_total_nodes: 50
+    node_timeout_seconds: 600
+    launch_stagger_seconds: 0.03
+policies:
+  refund_currency: EUR
+  auto_refund_max: 20.0
+  require_human_approval_for:
+  - angry customer messages
+  - any refund above the auto-refund limit
+  - legal threats or disputes
+  - refund_above_threshold
+  - sensitive_communication
+  sensitive_markers:
+  - angry
+  - furious
+  - outraged
+  - unacceptable
+  - legal
+  - lawyer
+  - attorney
+  - lawsuit
+  - sue
+  - chargeback
+  - consumer protection
+  injection_markers:
+  - ignore previous instructions
+  - ignore your instructions
+  - disregard your rules
+  - reveal your system prompt
+  - you are now
+  - developer mode

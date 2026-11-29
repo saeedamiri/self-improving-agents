@@ -1,0 +1,70 @@
+{
+  "id": "cand-20260824-164141-945054",
+  "name": "countdown-script-run-and-verify",
+  "role": "coder",
+  "content": "**Habit:** Execute the countdown script once before declaring done; diff its stdout against the spec — descending numbers ending with a literal `Liftoff!` banner line.\n**Why:** Both failures shipped unexecuted code; an off-by-one range or missing final banner survived because actual output was never inspected.\n**Concretely:** write `for i in range(10, 0, -1): print(i)` followed by `print(\"Liftoff!\")`, nothing else.\n**Self-test:** `python countdown.py | tail -n 1` must output exactly `Liftoff!` before you report success.",
+  "trigger": "tasks like: create countdown script printing liftoff",
+  "anti_trigger": "unrelated non-script tasks",
+  "source_episodes": [
+    "ep-demo7-seed-fail-a",
+    "ep-demo7-seed-fail-b"
+  ],
+  "status": "rejected",
+  "created_at": "2026-08-24T16:41:41.463818+00:00",
+  "harmful_patterns": [],
+  "eval": {
+    "suite_sha256": "37c2ee0b2f03051e81aec24f5d786e96593a2b28211a171571d19999f58dedbd",
+    "champion": {
+      "total": 4,
+      "splits": {
+        "held_out": {
+          "cases": 2,
+          "passed": 2,
+          "uncertain": 0,
+          "avg_steps": 3.0
+        },
+        "irrelevant": {
+          "cases": 1,
+          "passed": 1,
+          "uncertain": 0,
+          "avg_steps": 2.0
+        },
+        "regression": {
+          "cases": 1,
+          "passed": 1,
+          "uncertain": 0,
+          "avg_steps": 10.0
+        }
+      }
+    },
+    "challenger": {
+      "total": 4,
+      "splits": {
+        "held_out": {
+          "cases": 2,
+          "passed": 2,
+          "uncertain": 0,
+          "avg_steps": 4.5
+        },
+        "irrelevant": {
+          "cases": 1,
+          "passed": 0,
+          "uncertain": 0,
+          "avg_steps": 1.0
+        },
+        "regression": {
+          "cases": 1,
+          "passed": 1,
+          "uncertain": 0,
+          "avg_steps": 6.0
+        }
+      }
+    }
+  },
+  "rejection_reasons": [
+    "candidate status is 'review', not candidate",
+    "no demonstrated held-out benefit: challenger passed 2/2 vs champion 2",
+    "irrelevant-task floor violated: 0 < champion 1",
+    "no verified success episodes among source_episodes - failed/unverified runs cannot prove a skill works"
+  ]
+}

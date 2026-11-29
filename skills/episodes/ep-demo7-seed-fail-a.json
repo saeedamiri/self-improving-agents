@@ -1,0 +1,16 @@
+{
+  "episode_id": "ep-demo7-seed-fail-a",
+  "run_id": "demo7-seed-fail-a",
+  "org_id": "default",
+  "outcome": "failed",
+  "verified": false,
+  "cause": "worker",
+  "goal_class": "create countdown script printing liftoff",
+  "stats": {
+    "test_rounds": 0,
+    "fixes_applied": 1,
+    "llm_calls": 0
+  },
+  "digest": "failed:create countdown script printing liftoff",
+  "events_ref": "runs\\demo7-seed-fail-a\\events.jsonl"
+}
